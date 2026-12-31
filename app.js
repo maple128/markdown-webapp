@@ -1,6 +1,6 @@
 'use strict';
-// 버전을 올릴 때 sw.js의 VERSION도 함께 바꾼다.
-const APP_VERSION = '1.1.0';
+// bump-version.sh가 sw.js의 VERSION과 함께 바꾼다.
+const APP_VERSION = '1.0.3';
 const $ = id => document.getElementById(id);
 const app = $('app'), editor = $('editor'), content = $('content'), preview = $('preview');
 const pasteDialog = $('paste-dialog'), pasteBox = $('paste-box');

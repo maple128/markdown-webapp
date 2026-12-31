@@ -1,5 +1,5 @@
 // VERSION을 올리면 새 파일을 한꺼번에 받아 교체한다. app.js의 APP_VERSION과 항상 같아야 한다.
-const VERSION = '1.1.0';
+const VERSION = '1.0.3';
 const PREFIX = 'markdown-webapp-';
 const CACHE = PREFIX + VERSION;
 const FILES = ['./', 'app.css', 'app.js', 'manifest.webmanifest',
