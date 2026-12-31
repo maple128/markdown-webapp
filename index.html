@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src * data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="마크다운">
+<title>마크다운</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/hljs-light.css">
+<link rel="stylesheet" href="vendor/hljs-dark.css" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app" data-mode="read">
+  <header>
+    <div class="bar">
+      <div class="group">
+        <button id="open" class="icon" aria-label="파일 열기" title="파일 열기"><svg viewBox="0 0 24 24"><path d="M3 19V6a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v2M3 19l3-9h16l-3 9z"/></svg></button>
+        <button id="paste" class="icon" aria-label="붙여넣어 새로 열기" title="붙여넣어 새로 열기"><svg viewBox="0 0 24 24"><path d="M9 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3M9 3h6v4H9zM12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></button>
+      </div>
+      <div class="modes" role="group" aria-label="보기 방식">
+        <button data-set-mode="read">읽기</button>
+        <button data-set-mode="split">나란히</button>
+        <button data-set-mode="edit">편집</button>
+      </div>
+      <div class="group">
+        <button id="copy" class="icon" aria-label="전체 복사" title="전체 복사"><svg viewBox="0 0 24 24"><path d="M9 8h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM16 8V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3"/></svg></button>
+        <button id="save" class="icon" aria-label="파일로 저장" title="파일로 저장"><svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M7 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></button>
+      </div>
+    </div>
+    <div class="doc">
+      <input id="name" aria-label="파일 이름" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+      <span id="dirty" hidden>저장 안 됨</span>
+      <button id="new">새 문서</button>
+    </div>
+  </header>
+  <main>
+    <textarea id="editor" aria-label="마크다운 편집" placeholder="마크다운을 입력하세요" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+    <div id="preview" tabindex="-1"><article id="content"></article></div>
+    <section id="empty">
+      <h1>마크다운 문서 열기</h1>
+      <p>파일을 고르거나 복사한 내용을 붙여넣으세요.</p>
+      <button id="empty-open" class="primary">파일 열기</button>
+      <button id="empty-paste">붙여넣기</button>
+      <button id="empty-write">직접 작성</button>
+    </section>
+  </main>
+  <div id="toast" role="status"></div>
+</div>
+<input id="file" type="file" hidden>
+<script src="vendor/markdown-it.min.js"></script>
+<script src="vendor/markdown-it-task-lists.min.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="vendor/highlight.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
