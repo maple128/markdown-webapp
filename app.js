@@ -1,4 +1,6 @@
 'use strict';
+// 버전을 올릴 때 sw.js의 VERSION도 함께 바꾼다.
+const APP_VERSION = '1.1.0';
 const $ = id => document.getElementById(id);
 const app = $('app'), editor = $('editor'), content = $('content'), preview = $('preview');
 const pasteDialog = $('paste-dialog'), pasteBox = $('paste-box');
@@ -240,8 +242,32 @@ if (viewport) {
   fitViewport();
 }
 
+$('version').textContent = 'v' + APP_VERSION;
 restore();
 render();
 refresh();
 navigator.storage?.persist?.().catch(() => {});
-navigator.serviceWorker?.register('sw.js').catch(() => {});
+
+/* ---------- 업데이트 ---------- */
+// 앱을 연 뒤 아직 아무것도 누르지 않았으면 바로 새 버전으로 바꾸고, 사용 중이면 버튼만 보여준다.
+let touched = false;
+for (const type of ['pointerdown', 'keydown']) addEventListener(type, () => { touched = true; }, { capture: true });
+function applyUpdate() {
+  persist();
+  if (!storeFailed) location.reload();
+}
+$('update').onclick = applyUpdate;
+if (navigator.serviceWorker) {
+  const worker = navigator.serviceWorker;
+  let installed = !!worker.controller; // 처음 설치할 때는 알리지 않는다
+  worker.addEventListener('controllerchange', () => {
+    if (!installed) { installed = true; return; }
+    if (touched) $('update').hidden = false;
+    else applyUpdate();
+  });
+  worker.register('sw.js', { updateViaCache: 'none' }).then(registration => {
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) registration.update().catch(() => {});
+    });
+  }).catch(() => {});
+}
