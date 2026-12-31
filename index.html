@@ -55,6 +55,15 @@
   </main>
   <div id="toast" role="status"></div>
 </div>
+<dialog id="paste-dialog" aria-labelledby="paste-title">
+  <h2 id="paste-title">여기에 붙여넣기</h2>
+  <p>아래 칸을 길게 누른 뒤 <b>붙여넣기</b>를 선택하세요.</p>
+  <textarea id="paste-box" aria-labelledby="paste-title" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+  <div>
+    <button id="paste-cancel">취소</button>
+    <button id="paste-ok" class="primary">열기</button>
+  </div>
+</dialog>
 <input id="file" type="file" hidden>
 <script src="vendor/markdown-it.min.js"></script>
 <script src="vendor/markdown-it-task-lists.min.js"></script>

@@ -1,6 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const app = $('app'), editor = $('editor'), content = $('content'), preview = $('preview');
+const pasteDialog = $('paste-dialog'), pasteBox = $('paste-box');
 const nameInput = $('name'), fileInput = $('file'), toastBox = $('toast');
 
 // localStorage는 같은 github.io 주소의 다른 프로젝트와 공유되므로 고유한 이름을 쓴다.
@@ -146,9 +147,17 @@ async function pasteDocument() {
     // iOS는 버튼을 누른 직후에만 허용하므로, 확인 창보다 먼저 읽는다.
     text = await navigator.clipboard.readText();
   } catch {
-    toast('붙여넣지 못했습니다. 편집 화면을 길게 눌러 붙여넣을 수도 있습니다.');
+    // iOS가 클립보드 읽기를 거부하면 사용자가 직접 붙여넣는다.
+    pasteBox.value = '';
+    pasteDialog.showModal();
+    pasteBox.focus();
     return;
   }
+  openPasted(text);
+}
+
+function openPasted(text) {
+  if (pasteDialog.open) pasteDialog.close();
   if (!text.trim()) return toast('복사한 글이 없습니다.');
   replaceDocument(text, DEFAULT_NAME, 'read');
 }
@@ -198,6 +207,14 @@ async function saveFile() {
 /* ---------- 연결 ---------- */
 $('open').onclick = $('empty-open').onclick = () => fileInput.click();
 $('paste').onclick = $('empty-paste').onclick = pasteDocument;
+$('paste-ok').onclick = () => openPasted(pasteBox.value);
+$('paste-cancel').onclick = () => pasteDialog.close();
+pasteBox.addEventListener('paste', event => {
+  const text = event.clipboardData?.getData('text/plain');
+  if (!text) return;
+  event.preventDefault();
+  openPasted(text);
+});
 $('empty-write').onclick = () => { setMode('edit'); editor.focus(); };
 $('new').onclick = () => replaceDocument('', DEFAULT_NAME, 'read');
 $('copy').onclick = copyAll;
